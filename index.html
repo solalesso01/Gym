@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Everyday" />
+    <meta
+      name="description"
+      content="Everyday — a calm daily companion for workouts, balanced meals, water, and progress."
+    />
+    <title>Everyday — feel good, one day at a time</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#today" aria-label="Everyday home">
+          <span class="brand-mark" aria-hidden="true">e</span>
+          <span>everyday</span>
+        </a>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="today">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7Z"/><path d="M9 20v-6h6v6"/></svg>
+            </span>
+            Today
+          </button>
+          <button class="nav-item" data-view="workouts">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10M2 12h2M20 12h2"/></svg>
+            </span>
+            Workouts
+          </button>
+          <button class="nav-item" data-view="nutrition">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 3 3V3M7 7h3M9 13v8M16 3v18M16 3c3 2 4 6 0 10"/></svg>
+            </span>
+            Nutrition
+          </button>
+          <button class="nav-item" data-view="progress">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+            </span>
+            Progress
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="streak-flame" aria-hidden="true">✦</div>
+            <div>
+              <strong><span data-streak>1</span> day streak</strong>
+              <span>Small steps count</span>
+            </div>
+          </div>
+          <button class="profile-chip" id="open-settings">
+            <span class="avatar" data-initial>Y</span>
+            <span class="profile-copy">
+              <strong data-name>Your plan</strong>
+              <span>Beginner journey</span>
+            </span>
+            <span aria-hidden="true">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="mobile-header">
+          <a class="brand" href="#today"><span class="brand-mark">e</span><span>everyday</span></a>
+          <button class="icon-button" id="mobile-settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63 1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9 1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          </button>
+        </header>
+
+        <section class="view active" id="today-view" aria-labelledby="today-heading">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="today-date">TODAY</p>
+              <h1 id="today-heading">Good morning, <span data-first-name>friend</span>.</h1>
+              <p class="subtitle">Let's make today feel good.</p>
+            </div>
+            <div class="completion-badge" aria-live="polite">
+              <span class="mini-ring" id="mini-ring"><span id="completion-percent">0%</span></span>
+              <span><strong>Daily progress</strong><small id="completion-copy">Start with one small win</small></span>
+            </div>
+          </div>
+
+          <div class="daily-grid">
+            <article class="card workout-card">
+              <div class="card-topline">
+                <span class="category coral">MOVEMENT</span>
+                <span class="duration" id="today-workout-duration">30 min</span>
+              </div>
+              <div class="workout-visual" aria-hidden="true">
+                <div class="visual-sun"></div>
+                <svg viewBox="0 0 240 150" role="img">
+                  <path class="ground-line" d="M20 127c38-10 70 8 105-2s67-8 99 2" />
+                  <circle class="body-head" cx="124" cy="46" r="13" />
+                  <path class="body-line" d="M119 61c-8 18-4 33 8 43M126 72l24 13M121 75 98 91M127 104l23 25M127 104l-23 25" />
+                  <path class="leaf-line" d="M50 121c2-28 13-45 30-56M62 99c-10-4-17-11-20-21M68 88c11-3 18-9 24-17M184 122c-1-24-10-40-25-52M174 99c10-4 17-10 20-19" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <p class="muted" id="workout-day-label">TODAY'S WORKOUT</p>
+                <h2 id="today-workout-title">Full body foundation</h2>
+                <p id="today-workout-description">A gentle strength session to wake up every major muscle group.</p>
+                <button class="primary-button coral-button" id="start-today-workout">
+                  <span id="workout-button-label">Start workout</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="card water-card">
+              <div class="card-topline">
+                <span class="category blue">HYDRATION</span>
+                <button class="text-button" id="undo-water" disabled>Undo</button>
+              </div>
+              <div class="water-content">
+                <div class="water-ring" id="water-ring">
+                  <div class="water-ring-inner">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3S6.5 9.4 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.4 12 3 12 3Z"/></svg>
+                    <strong id="water-percent">0%</strong>
+                  </div>
+                </div>
+                <div class="water-copy">
+                  <p class="muted">TODAY</p>
+                  <h2><span id="water-total">0</span> <small>ml</small></h2>
+                  <p>of <span id="water-goal-label">2,000</span> ml goal</p>
+                </div>
+              </div>
+              <button class="primary-button blue-button" id="add-water">
+                <span aria-hidden="true">＋</span> Add a glass · 250 ml
+              </button>
+              <p class="encouragement" id="water-encouragement">Your first glass is a great way to start.</p>
+            </article>
+
+            <article class="card meal-card wide">
+              <div class="meal-intro">
+                <span class="category green">NOURISHMENT</span>
+                <h2>Build a balanced plate</h2>
+                <p>No complicated counting. Aim for a colorful mix that keeps you full and energized.</p>
+                <button class="secondary-button" data-view-jump="nutrition">Plan today's meals <span>→</span></button>
+              </div>
+              <div class="plate-wrap" aria-label="Balanced plate: half vegetables, one quarter protein, one quarter whole grains">
+                <div class="plate">
+                  <div class="plate-section vegetables"><span>½</span><small>veg & fruit</small></div>
+                  <div class="plate-section protein"><span>¼</span><small>protein</small></div>
+                  <div class="plate-section grains"><span>¼</span><small>whole grains</small></div>
+                </div>
+              </div>
+              <div class="habit-checks">
+                <p class="muted">TODAY'S BASICS</p>
+                <label class="habit-row"><input type="checkbox" data-habit="breakfast" /><span class="custom-check">✓</span><span><strong>Eat a nourishing breakfast</strong><small>Protein + fiber is a strong start</small></span></label>
+                <label class="habit-row"><input type="checkbox" data-habit="produce" /><span class="custom-check">✓</span><span><strong>Add color to two meals</strong><small>Fruit or vegetables both count</small></span></label>
+                <label class="habit-row"><input type="checkbox" data-habit="mindful" /><span class="custom-check">✓</span><span><strong>One screen-free meal</strong><small>Slow down and notice when you're full</small></span></label>
+              </div>
+            </article>
+          </div>
+
+          <section class="week-strip" aria-labelledby="week-title">
+            <div>
+              <p class="eyebrow">YOUR RHYTHM</p>
+              <h2 id="week-title">This week</h2>
+            </div>
+            <div class="week-days" id="week-days"></div>
+          </section>
+        </section>
+
+        <section class="view" id="workouts-view" aria-labelledby="workouts-heading">
+          <div class="page-heading">
+            <div><p class="eyebrow">MOVE YOUR WAY</p><h1 id="workouts-heading">Your weekly movement</h1><p class="subtitle">Yoga, reformer, and spinning—with recovery built in.</p></div>
+            <button class="outline-button" id="reset-workouts">Reset week</button>
+          </div>
+          <div class="plan-banner">
+            <div><span class="category coral">WEEKLY GOAL</span><h2><span id="workouts-complete-count">0</span> of <span data-workout-days>3</span> workouts complete</h2><p>Strength builds shape. Recovery helps it happen.</p></div>
+            <div class="plan-progress"><span id="plan-progress-fill"></span></div>
+          </div>
+          <div class="workout-list" id="workout-list"></div>
+          <aside class="tip-card"><span class="tip-icon">✦</span><div><strong>Begin where you are</strong><p>Use a weight that lets you finish with good form. Stop if you feel sharp pain, dizziness, or anything unusual.</p></div></aside>
+        </section>
+
+        <section class="view" id="nutrition-view" aria-labelledby="nutrition-heading">
+          <div class="page-heading">
+            <div><p class="eyebrow">EAT WELL, SIMPLY</p><h1 id="nutrition-heading">Today's meals</h1><p class="subtitle">A flexible plan for steady energy.</p></div>
+          </div>
+          <section class="daily-menu" aria-labelledby="daily-menu-title">
+            <div class="daily-menu-heading">
+              <div><span class="category green">TODAY’S IDEAS</span><h2 id="daily-menu-title">A balanced day, already planned</h2><p>Use these as inspiration and swap anything that doesn’t suit your taste or needs.</p></div>
+              <button class="outline-button" id="refresh-meal-ideas" type="button">Refresh ideas</button>
+            </div>
+            <div class="recommendation-grid" id="meal-recommendations"></div>
+          </section>
+          <article class="card meal-capture-card">
+            <div class="meal-photo-panel">
+              <div class="meal-photo-preview" id="meal-photo-preview">
+                <span class="camera-icon" aria-hidden="true">⌾</span>
+                <strong>Take a meal photo</strong>
+                <small>Nothing leaves your device</small>
+              </div>
+              <label class="photo-button" for="meal-photo-input">Open camera or photos</label>
+              <input id="meal-photo-input" type="file" accept="image/*" capture="environment" hidden />
+              <button class="text-button remove-photo" id="remove-meal-photo" type="button" hidden>Remove photo</button>
+            </div>
+            <form class="meal-estimate-form" id="meal-estimate-form">
+              <div>
+                <span class="category green">PHOTO MEAL LOG</span>
+                <h2>What’s on your plate?</h2>
+                <p>Describe the visible foods. We’ll create an estimate you can correct before saving.</p>
+              </div>
+              <label class="field-label field-wide">Foods and ingredients
+                <input id="meal-description" type="text" placeholder="Chicken, rice, broccoli, olive oil…" maxlength="160" required />
+              </label>
+              <label class="field-label">Portion
+                <select id="meal-portion"><option value="0.75">Small</option><option value="1" selected>Regular</option><option value="1.5">Large</option></select>
+              </label>
+              <button class="estimate-button" id="estimate-meal" type="button">Estimate nutrition</button>
+              <div class="macro-fields field-wide" aria-label="Estimated nutrition; edit any value before saving">
+                <label>Calories<input id="meal-calories" type="number" min="0" max="5000" step="1" placeholder="—" required /><small>kcal</small></label>
+                <label>Protein<input id="meal-protein" type="number" min="0" max="500" step="1" placeholder="—" /><small>grams</small></label>
+                <label>Carbs<input id="meal-carbs" type="number" min="0" max="800" step="1" placeholder="—" /><small>grams</small></label>
+                <label>Fat<input id="meal-fat" type="number" min="0" max="500" step="1" placeholder="—" /><small>grams</small></label>
+              </div>
+              <p class="estimate-note field-wide" id="estimate-note">Estimates are approximate. Oils, sauces, recipes, and portions can change the result.</p>
+              <button class="primary-button coral-button field-wide" type="submit">Save meal to today</button>
+            </form>
+          </article>
+
+          <section class="nutrition-today" aria-labelledby="nutrition-today-title">
+            <div class="nutrition-total-card">
+              <div><p class="eyebrow">TODAY’S ESTIMATES</p><h2 id="nutrition-today-title"><span id="daily-calories">0</span> <small>kcal</small></h2></div>
+              <div class="macro-summary"><span><strong id="daily-protein">0g</strong>Protein</span><span><strong id="daily-carbs">0g</strong>Carbs</span><span><strong id="daily-fat">0g</strong>Fat</span></div>
+            </div>
+            <div class="logged-meals" id="logged-meals"><p class="empty-meals">Your saved meals will appear here.</p></div>
+          </section>
+
+          <div class="nutrition-layout">
+            <div class="meal-planner" id="meal-planner"></div>
+            <aside class="grocery-card">
+              <span class="category green">EASY FORMULA</span>
+              <h2>Pick one from each</h2>
+              <div class="formula-row"><span class="formula-dot protein-dot"></span><div><strong>Protein</strong><p>Eggs, yogurt, tofu, beans, fish, chicken</p></div></div>
+              <div class="formula-row"><span class="formula-dot produce-dot"></span><div><strong>Produce</strong><p>Any fruit or vegetable you enjoy</p></div></div>
+              <div class="formula-row"><span class="formula-dot carb-dot"></span><div><strong>Energy</strong><p>Oats, rice, potatoes, whole-grain bread</p></div></div>
+              <div class="formula-row"><span class="formula-dot fat-dot"></span><div><strong>Healthy fat</strong><p>Olive oil, nuts, seeds, avocado</p></div></div>
+              <p class="gentle-note">Consistency matters more than perfection. Favorite foods can fit too.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="progress-view" aria-labelledby="progress-heading">
+          <div class="page-heading"><div><p class="eyebrow">NOTICE THE WINS</p><h1 id="progress-heading">Your progress</h1><p class="subtitle">Look beyond the scale. Energy and confidence matter too.</p></div></div>
+          <div class="progress-grid">
+            <article class="card stat-card"><span class="stat-icon coral-bg">↗</span><div><small>WORKOUTS</small><strong id="all-time-workouts">0</strong><p>completed in total</p></div></article>
+            <article class="card stat-card"><span class="stat-icon blue-bg">◒</span><div><small>HYDRATION</small><strong id="hydration-days">0</strong><p>daily goals reached</p></div></article>
+            <article class="card stat-card"><span class="stat-icon green-bg">✓</span><div><small>CONSISTENCY</small><strong><span data-streak>1</span> days</strong><p>current streak</p></div></article>
+            <article class="card checkin-card wide">
+              <div><span class="category purple">WEEKLY CHECK-IN</span><h2>How are you feeling?</h2><p>Progress can feel like more energy, better sleep, or showing up when you didn't feel like it.</p></div>
+              <div class="mood-picker" role="group" aria-label="Choose how you feel">
+                <button data-mood="low"><span>○</span>Low</button><button data-mood="okay"><span>◡</span>Okay</button><button data-mood="good"><span>☺</span>Good</button><button data-mood="great"><span>✦</span>Great</button>
+              </div>
+              <label class="reflection-label" for="reflection">One win from this week</label>
+              <div class="reflection-row"><input id="reflection" type="text" placeholder="I took a walk after work…" maxlength="120" /><button id="save-reflection">Save</button></div>
+              <p class="saved-message" id="saved-message" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="active" data-view="today"><span>⌂</span>Today</button>
+        <button data-view="workouts"><span>◇</span>Workouts</button>
+        <button data-view="nutrition"><span>◌</span>Food</button>
+        <button data-view="progress"><span>↗</span>Progress</button>
+      </nav>
+    </div>
+
+    <dialog id="workout-dialog" class="modal workout-modal">
+      <button class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div id="workout-dialog-content"></div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="modal settings-modal">
+      <button class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <span class="category purple">MAKE IT YOURS</span>
+      <h2>Personalize your plan</h2>
+      <p>A few simple settings — you can change these anytime.</p>
+      <form id="settings-form">
+        <label>Your name<input name="name" type="text" maxlength="30" placeholder="Your name" /></label>
+        <label>Workouts each week
+          <select name="workoutDays"><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option></select>
+        </label>
+        <label>Daily water goal
+          <select name="waterGoal"><option value="1500">1,500 ml</option><option value="2000">2,000 ml</option><option value="2500">2,500 ml</option><option value="3000">3,000 ml</option></select>
+        </label>
+        <button class="primary-button coral-button" type="submit">Save my plan</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

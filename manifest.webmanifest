@@ -1,0 +1,19 @@
+{
+  "name": "Everyday — Wellness Companion",
+  "short_name": "Everyday",
+  "description": "A calm daily companion for workouts, balanced meals, hydration, and progress.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
